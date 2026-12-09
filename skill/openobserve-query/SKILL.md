@@ -21,7 +21,7 @@ description: 仅在查询独享版、私有云、FBN 环境，或目标域名为
 
 ## 连接配置
 
-连接配置位于本技能目录的 config/config.json，以 schemaVersion 和 environments 保存多个具名环境。源码和分发包只附带 example 假连接。首次查询发现没有真实环境时，先询问环境名称、OpenObserve URL、organization、email、password；可运行 python scripts/openobserve_client.py setup 安全提示填写（密码不回显），也可由 Agent 将用户提供的信息保存到配置。多个真实环境时先确认目标，再使用 --env 环境名。
+连接配置位于本技能目录的 config/config.json，以 schemaVersion 和 environments 保存多个具名环境。源码和分发包只附带 example 假连接。首次查询发现没有真实环境时，先询问环境名称、OpenObserve URL、organization、email、password；可运行 python scripts/openobserve_client.py setup 安全提示填写（密码不回显），也可由 Agent 将用户提供的信息保存到配置。如果当前只有示例环境，写入用户提供的真实环境时同时删除示例配置；直接编辑文件时也遵循此规则。多个真实环境时先确认目标，再使用 --env 环境名。
 
 完整分发技能目录，保留 SKILL.md、config/config.json、scripts/、assets/、agents/ 的相对结构。脚本基于自身路径查找配置，不依赖安装目录或特定 Agent。不要在输出中展示密码、Authorization 或完整配置。
 

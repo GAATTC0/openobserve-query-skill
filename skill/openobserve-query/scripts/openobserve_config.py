@@ -106,13 +106,15 @@ class ConfigStore:
             raise ConfigError("config_invalid", "base_url 需要 HTTP(S) 地址，不能包含凭据、查询参数或片段")
 
     def update(self, name, patch):
-        """按名称添加或合并环境，只更新输入字段并原子保存，返回无凭据摘要。"""
+        """按名称合并并原子保存环境；仅有示例时，真实连接写入会一并移除示例。"""
         if not name or not isinstance(patch, dict) or not patch or set(patch) - set(FIELDS):
             raise ConfigError("config_invalid", "请提供环境名称，配置输入只接受 base_url、organization、email、password")
         data = self.read()
         entry = {**data["environments"].get(name, {}), **patch}
         self.validate(entry)
         entry["base_url"] = entry["base_url"].rstrip("/")
+        if data["environments"] == example_config()["environments"] and not self.missing(entry):
+            data["environments"].clear()
         data["environments"][name] = entry
         self.path.parent.mkdir(parents=True, exist_ok=True)
         temporary = None
