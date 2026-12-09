@@ -51,7 +51,9 @@ OpenObserve Query Skill 面向 OpenObserve 独享版、私有云和 FBN 环境�
 
 ### 由 Agent 完成安装
 
-将仓库 Release 地址交给 Agent，并授权它下载、解压并安装 Skill。安装目录需保留 `openobserve-query/` 这一层。
+> 请从 https://github.com/GAATTC0/openobserve-query-skill/releases/latest 下载最新的 Skill 安装包（openobserve-query-版本号.zip），将解压后的 openobserve-query 目录安装到你的 Skills 目录，并检查运行环境。
+
+安装目录应保留 `openobserve-query/` 这一层。各 Agent 的 Skills 目录和加载方式以自身约定为准。
 
 ### 手动安装
 
