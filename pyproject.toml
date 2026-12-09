@@ -1,0 +1,5 @@
+[tool.openobserve-query-skill]
+name = "openobserve-query-skill"
+description = "OpenObserve 日志与链路查询 Skill"
+python = ">=3.9"
+distribution = "source-zip"

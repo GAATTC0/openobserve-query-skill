@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" fill="none">
+  <title>OpenObserve 日志与链路查询</title>
+  <defs>
+    <linearGradient id="background" x1="48" y1="32" x2="456" y2="496" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#20365B"/>
+      <stop offset="1" stop-color="#0C1428"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="96" y1="108" x2="344" y2="408" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DFE9FC"/>
+    </linearGradient>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#background)"/>
+  <rect x="96" y="108" width="248" height="300" rx="36" fill="url(#paper)"/>
+  <path d="M144 176H248M144 220H220M144 264H192" stroke="#334D72" stroke-width="16" stroke-linecap="round"/>
+  <path d="M144 352H196" stroke="#A8BAD6" stroke-width="12" stroke-linecap="round"/>
+  <path d="M280 288H330V224H388M330 288V360H388" stroke="#9276FF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="388" cy="224" r="25" fill="#9276FF" stroke="#182440" stroke-width="10"/>
+  <circle cx="388" cy="360" r="25" fill="#9276FF" stroke="#182440" stroke-width="10"/>
+  <circle cx="280" cy="288" r="28" fill="#14BDD2" stroke="#F0F5FF" stroke-width="10"/>
+</svg>

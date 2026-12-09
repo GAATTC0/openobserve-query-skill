@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "environments": {
+    "example": {
+      "base_url": "https://openobserve.example.invalid",
+      "organization": "default",
+      "email": "user@example.invalid",
+      "password": "replace-with-your-password"
+    }
+  }
+}

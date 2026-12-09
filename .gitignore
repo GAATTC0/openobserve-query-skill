@@ -1,0 +1,17 @@
+# 配置输入与本地凭据
+config.json
+!skill/openobserve-query/config/config.json
+*.input.json
+.config-*.tmp
+.env
+.env.*
+
+# 运行缓存与分发产物
+__pycache__/
+*.py[cod]
+.venv/
+dist/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
