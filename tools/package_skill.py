@@ -16,10 +16,13 @@ CONFIG_PATH = Path("config/config.json")
 
 
 def files():
-    for path in sorted(SKILL.rglob("*")):
-        relative = path.relative_to(SKILL)
-        if path.is_file() and "__pycache__" not in relative.parts and path.suffix not in {".pyc", ".tmp"}:
-            yield path
+    yield SKILL / "SKILL.md"
+    yield SKILL / CONFIG_PATH
+    for directory, suffixes in (("scripts", {".py", ".sh", ".ps1"}),
+                                ("agents", {".yaml"}), ("assets", {".png", ".svg"})):
+        for path in sorted((SKILL / directory).rglob("*")):
+            if path.is_file() and path.suffix in suffixes and "__pycache__" not in path.parts:
+                yield path
 
 
 def main():
@@ -47,8 +50,11 @@ def main():
         config = install / CONFIG_PATH
         legacy = install / "config.json"
         if not config.exists() and legacy.is_file():
+            data = json.loads(legacy.read_text(encoding="utf-8-sig"))
+            if "environments" not in data:
+                data = {"schemaVersion": 1, "environments": {"legacy": data}}
             config.parent.mkdir(parents=True, exist_ok=True)
-            legacy.replace(config)
+            config.write_bytes((json.dumps(data, ensure_ascii=False, indent=2) + "\n").encode("utf-8"))
         for path in selected:
             relative = path.relative_to(SKILL)
             target = install / relative
@@ -56,7 +62,7 @@ def main():
                 continue
             target.parent.mkdir(parents=True, exist_ok=True)
             if relative == CONFIG_PATH:
-                target.write_text(example, encoding="utf-8", newline="\n")
+                target.write_bytes(example.encode("utf-8"))
             else:
                 shutil.copyfile(path, target)
         installed_to = str(install)

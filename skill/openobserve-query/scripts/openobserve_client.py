@@ -24,6 +24,19 @@ def request(base_url, path, credentials=None, body=None):
         return json.load(response)
 
 
+def configure_environment(store, name=None):
+    """在交互终端收集环境连接并写入当前安装副本，密码通过隐藏输入获取。"""
+    name = name or input("环境名称: ").strip()
+    values = {
+        "base_url": input("OpenObserve URL: ").strip(),
+        "organization": input("组织: ").strip(),
+        "email": input("邮箱: ").strip(),
+        "password": getpass.getpass("密码: "),
+    }
+    print(json.dumps(store.update(name, values), ensure_ascii=False, indent=2))
+    return name
+
+
 def main():
     parser = argparse.ArgumentParser(description="使用 config/config.json 中指定环境的连接信息查询 OpenObserve")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -55,16 +68,19 @@ def main():
         print(json.dumps(store.list(), ensure_ascii=False, indent=2))
         return
     if options.command == "setup":
-        name = input("环境名称: ").strip()
-        values = {
-            "base_url": input("OpenObserve URL: ").strip(),
-            "organization": input("组织: ").strip(),
-            "email": input("邮箱: ").strip(),
-            "password": getpass.getpass("密码: "),
-        }
-        print(json.dumps(store.update(name, values), ensure_ascii=False, indent=2))
+        configure_environment(store, options.env)
         return
-    _, config = store.select(options.env)
+    try:
+        _, config = store.select(options.env)
+    except ConfigError as error:
+        if error.result["error"] != "config_required" or not sys.stdin.isatty():
+            raise
+        print(error.result["message"])
+        try:
+            name = configure_environment(store, options.env)
+        except EOFError:
+            raise error from None
+        _, config = store.select(name)
 
     if options.command == "health":
         result = request(config["base_url"], "/healthz")
@@ -97,6 +113,9 @@ if __name__ == "__main__":
         main()
     except ConfigError as error:
         print(json.dumps(error.result, ensure_ascii=False), file=sys.stderr)
+        sys.exit(2)
+    except (EOFError, KeyboardInterrupt):
+        print(json.dumps({"error": "configuration_cancelled", "message": "连接信息尚未保存"}, ensure_ascii=False), file=sys.stderr)
         sys.exit(2)
     except urllib.error.HTTPError as error:
         category = "authentication_failed" if error.code == 401 else "permission_denied" if error.code == 403 else "http_error"
