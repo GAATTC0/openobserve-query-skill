@@ -57,11 +57,17 @@ OpenObserve Query Skill 面向 OpenObserve 独享版、私有云和 FBN 环境�
 
 ### 手动安装
 
-1. 下载并解压最新的 Skill 安装包。
-2. 将整个 `openobserve-query/` 目录放入目标 Agent 的 Skills 目录。
-3. 在 Skill 目录内准备 Python 环境。
-4. 按下方说明添加目标环境信息。
-5. 按目标 Agent 的方式重新加载 Skill。
+**方式一：命令安装（推荐）**
+
+```bash
+npx skills add GAATTC0/openobserve-query-skill
+```
+
+按提示选择目标 Agent，Skill 会自动装入对应 Skills 目录。命令安装取仓库最新版。
+
+**方式二：下载 Release 压缩包**
+
+前往[最新 Release](https://github.com/GAATTC0/openobserve-query-skill/releases/latest)，下载 `openobserve-query-<版本号>.zip` 并解压，将 `openobserve-query/` 目录放入目标 Agent 的 Skills 目录。压缩包为正式发布版。
 
 ## 架构设计
 
