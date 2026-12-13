@@ -17,6 +17,7 @@ CONFIG_PATH = Path("config/config.json")
 
 def files():
     yield SKILL / "SKILL.md"
+    yield SKILL / "licenses/LICENSE"
     yield SKILL / CONFIG_PATH
     for directory, suffixes in (("scripts", {".py", ".sh", ".ps1"}),
                                 ("agents", {".yaml"}), ("assets", {".png", ".svg"})):
@@ -29,6 +30,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--install-to", type=Path, help="安装目录；已存在的连接配置会保留")
     arguments = parser.parse_args()
+    # 根 LICENSE 是唯一维护来源，发布时同步到 licenses/ 子目录。
+    license_target = SKILL / "licenses/LICENSE"
+    license_target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "LICENSE", license_target)
     example = json.dumps(example_config(), ensure_ascii=False, indent=2) + "\n"
     selected = list(files())
     destination = ROOT / "dist" / f"openobserve-query-{VERSION}.zip"
