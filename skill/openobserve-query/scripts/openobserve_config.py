@@ -6,7 +6,7 @@ from pathlib import Path
 import tempfile
 from urllib.parse import urlsplit
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 SKILL_ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = SKILL_ROOT / "config/config.json"
 FIELDS = ("base_url", "organization", "email", "password")
